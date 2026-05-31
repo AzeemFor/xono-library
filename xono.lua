@@ -1,29 +1,26 @@
--- load the ui
-
+-- Load UI Library
 local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/AzeemFor/xono-library/refs/heads/main/source.lua"))()
 
--- create a window
+-- Create main frame
+local MainUI = Library:CreateWindow("Example script", Enum.KeyCode.K)
 
-local MainUI = Library:CreateWindow("Example script", "idk", Enum.KeyCode.K)
-
--- create a tab
-
+-- Create tab
 local Tab1 = Library:CreateTab(MainUI, "tab name")
 
--- make a toggle
-
+-- Toggle element
 Tab1:CreateToggle("title of toggle", function(state)
-    print("Toggle State: ", state) -- what the toggle should do when toggled
+    print("Toggle State: ", state) -- Toggle action here
 end)
 
--- create a button
-
+-- Button element
 Tab1:CreateButton("title of button", function()
-    print("Button clicked!") -- what the button should do when clicked
+    print("Button clicked!") -- Button action here
 end)
 
-- create a slider
-
-Tab1:CreateSlider("title of slider", 0, 100, function(val) -- 0, 100 is the limit of the slider
-    print("Slider value: ", val) -- what the slider should increase/decrease
+-- Slider element (min, max)
+Tab1:CreateSlider("title of slider", 0, 100, function(val)
+    print("Slider value: ", val) -- Slider action here
 end)
+
+-- Text label / paragraph
+Tab1:CreateParagraph("paragraph title", "hi guys this is a paragraph/label for the ui")
